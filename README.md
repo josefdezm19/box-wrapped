@@ -1,4 +1,4 @@
-# Mi año en el box
+# Dayletic
 
 Diario de entrenamientos para el móvil, con resumen anual en tarjetas para stories.
 
