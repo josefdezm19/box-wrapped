@@ -1,21 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid}/entrenos/{id} {
+    // Un documento por persona y año. Nadie accede a los de otra persona.
+    match /users/{uid}/anios/{anio} {
       function mio() { return request.auth != null && request.auth.uid == uid; }
       function valido(d) {
-        return d.keys().hasOnly(['fecha','ganas','molestias','min','intensidad','animo','box','creado'])
-          && d.fecha is string && d.fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-          && d.ganas is int && d.ganas >= 0 && d.ganas <= 3
-          && d.animo is int && d.animo >= 0 && d.animo <= 3
-          && d.min is int && d.min >= 0 && d.min <= 600
-          && d.intensidad is int && d.intensidad >= 0 && d.intensidad <= 10
-          && d.box is string && d.box.size() <= 80
-          && d.molestias is list && d.molestias.size() <= 60
-          && d.creado is number;
+        return d.keys().hasOnly(['e']) && d.e is map && d.e.size() <= 1500;
       }
       allow read, delete: if mio();
-      allow create, update: if mio() && valido(request.resource.data);
+      allow create, update: if mio() && anio.matches('^20[2-3][0-9]$') && valido(request.resource.data);
     }
   }
 }

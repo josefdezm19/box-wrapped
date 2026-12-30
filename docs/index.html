@@ -39,14 +39,22 @@ section{padding-bottom:36px}
 #login{position:absolute;inset:0;z-index:20;background:#fff;overflow-y:auto;display:flex;flex-direction:column;padding:36px 26px 26px}
 #login h2{font-size:38px;font-weight:550;letter-spacing:-.045em}#login>p{color:var(--mut);font-size:17px;margin-top:14px}
 #lcal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:auto 0;padding-block:30px}#lcal i{aspect-ratio:1;border-radius:32%;background:var(--c,#ececf0)}
-#login label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mut);margin-bottom:16px;border-radius:8px}#login input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
-#login a,.cuenta a{color:#0062c4}#login .main{width:100%}#lerr,#interno{font-size:15px;margin-bottom:14px!important;color:#b3261e!important}
+#login label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mut);margin:18px 0 0;border-radius:8px}#login input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+#login a,.cuenta a{color:#0062c4}#conmetodos,#concorreo{gap:10px}#conmetodos{display:grid}#concorreo{margin:0}#conmetodos .btn{width:100%;min-height:54px;font-size:17px}#concorreo b{font-size:20px;font-weight:600;letter-spacing:-.02em}#concorreo input,#claveb{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;background:#fff}#concorreo p{font-size:14px;color:var(--mut);margin:-4px 0 0}#concorreo .main{width:100%}#concorreo .txt{padding:0;justify-self:start}#login #lerr.ok{color:#1b6e3a!important}
+#login:has(#concorreo:not([hidden])) #lcal{display:none}#login:has(#concorreo:not([hidden])) #concorreo{margin-top:28px}#login:has(#concorreo:not([hidden])) #lerr{margin:18px 0 0!important}#lerr,#interno{font-size:15px;margin-bottom:14px!important;color:#b3261e!important}
 .fuera #phone>:not(#login){visibility:hidden}.cuenta{margin-top:36px;color:var(--mut);font-size:15px}.cuenta h2{font-size:24px;color:var(--ink);margin-bottom:8px}#seguro{background:var(--soft);border-radius:18px;padding:16px;margin-top:12px;color:var(--ink)}
 </style>
 <div id="login"><h2>Mi año en el box</h2><p>Apunta cada entreno en segundos y llévate el resumen de tu año para compartir.</p><div id="lcal" aria-hidden="true"></div>
 <p id="interno" hidden>Estás en el navegador de otra app y Google no deja entrar desde aquí. Abre esta página en Safari o Chrome.</p><p id="lerr" role="alert" hidden></p>
-<label><input type="checkbox" id="ok"><span>Acepto que se guarden mis entrenos, incluidas las molestias que apunte, según la <a href="privacidad.html">política de privacidad</a>.</span></label>
-<button class="btn main" id="entrar" disabled>Continuar con Google</button></div>
+<form id="concorreo" hidden novalidate><b id="correotit">Crea tu cuenta</b>
+<input type="email" id="correo" autocomplete="email" inputmode="email" placeholder="Correo" aria-label="Correo"><input type="password" id="clave" autocomplete="new-password" placeholder="Contraseña" aria-label="Contraseña">
+<p id="clavenota">8 caracteres o más.</p>
+<button class="btn main" id="enviar">Crear cuenta</button>
+<div class="row" style="justify-content:space-between"><button type="button" class="txt" id="cambia">Ya tengo cuenta</button><button type="button" class="txt" id="olvido" hidden>Olvidé la contraseña</button></div>
+<button type="button" class="txt" id="atras">‹ Otras formas de entrar</button></form>
+<div id="conmetodos"><button class="btn main" id="entrar" disabled>Continuar con Google</button><button class="btn" id="porcorreo">Continuar con correo</button></div>
+<label><input type="checkbox" id="ok"><span>Acepto la <a href="privacidad.html">política de privacidad</a>, incluido guardar las molestias que apunte, y el <a href="aviso.html">aviso legal</a>.</span></label>
+</div>
 <header class="w"><h1>Mi año en el box</h1><select id="year" aria-label="Año"></select></header>
 <main class="w"><p id="msg" role="status">Cargando tus entrenos…</p>
 
@@ -124,9 +132,9 @@ ul{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:44p
 <h2 style="font-size:24px;margin-top:36px">Copia de seguridad</h2><p id="modo" style="margin:8px 0 14px;color:var(--mut)"></p>
 <div class="four" style="grid-template-columns:1fr 1fr"><button class="btn" id="bk">Copiar datos</button><button class="btn" id="rs" aria-expanded="false">Recuperar</button></div>
 <div id="rsb" hidden style="margin-top:14px"><label class="lab" for="rst">Pega aquí tu copia</label><textarea id="rst" rows="4"></textarea><button class="btn" id="rsk" style="width:100%;margin-top:8px">Recuperar entrenos</button></div>
-<div class="cuenta"><h2>Tu cuenta</h2><p id="quien" style="overflow-wrap:anywhere"></p><button class="btn" id="salir" style="width:100%;margin-top:14px">Cerrar sesión</button>
-<div class="row" style="justify-content:space-between;margin-top:8px"><button class="txt" id="borrar" style="margin-left:-8px">Borrar mi cuenta</button><a href="privacidad.html">Privacidad</a></div>
-<div id="seguro" hidden><p><b>Se borrarán tu cuenta y todos tus entrenos.</b> No se puede deshacer.</p><p id="borrarmsg" role="status"></p><div class="row" style="margin-top:12px"><button class="btn" id="borrarno">Cancelar</button><button class="btn" id="borrarsi" style="color:#b3261e">Borrar todo</button></div></div></div></div>
+<div class="cuenta"><h2>Tu cuenta</h2><p id="quien" style="overflow-wrap:anywhere"></p><p id="verificar" hidden style="margin-top:4px">Correo sin confirmar. <button class="txt" id="reenviar" style="padding:0">Enviar otra vez</button></p><button class="btn" id="salir" style="width:100%;margin-top:14px">Cerrar sesión</button>
+<div class="row" style="justify-content:space-between;margin-top:8px"><button class="txt" id="borrar" style="margin-left:-8px">Borrar mi cuenta</button><span style="display:flex;gap:14px"><a href="privacidad.html">Privacidad</a><a href="aviso.html">Aviso legal</a></span></div>
+<div id="seguro" hidden><p><b>Se borrarán tu cuenta y todos tus entrenos.</b> No se puede deshacer.</p><div id="claveborrar" hidden style="margin-top:12px"><input type="password" id="claveb" autocomplete="current-password" placeholder="Tu contraseña" aria-label="Tu contraseña"></div><p id="borrarmsg" role="status"></p><div class="row" style="margin-top:12px"><button class="btn" id="borrarno">Cancelar</button><button class="btn" id="borrarsi" style="color:#b3261e">Borrar todo</button></div></div></div></div>
 <div id="vm" hidden><button class="txt back" id="back">‹ Todo el año</button>
 <div class="top"><h2 id="mt" style="font-size:24px"></h2><div class="row" style="flex:none"><button class="ar" id="mp" aria-label="Mes anterior">‹</button><button class="ar" id="mn" aria-label="Mes siguiente">›</button></div></div>
 <div class="cal" id="cal"></div><p style="color:var(--mut);font-size:15px;margin-top:12px">Toca un día para apuntarlo o verlo.</p><ul id="mlist" style="margin-top:12px"></ul></div>
@@ -230,7 +238,7 @@ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 $('fecha').addEventListener('change',()=>{if($('fecha').value)calen()});f.addEventListener('input',()=>$('err').hidden=true);
 $('cancel').onclick=()=>{reset($('fecha').value);calen()};
 const fail=(t,q)=>{const p=q&&$(q);if(p)p.append($('err'));else f.querySelector('.bar').prepend($('err'));$('err').textContent=t;$('err').hidden=false;if(p){p.scrollIntoView({block:'center'});p.querySelector('input:not([type=radio]):not([hidden])')?.focus({preventScroll:true})}};
-const why=e=>e?.code==='quota_exceeded'?'No queda espacio para guardar más.':e?.code==='invalid_argument'?'No tienes permiso para guardar en esta página.':'No se ha podido guardar. Revisa la conexión e inténtalo de nuevo.';
+const why=e=>e?.code==='quota_exceeded'?'La app ha llegado a su límite de uso de hoy. Inténtalo mañana.':e?.code==='invalid_argument'?'No tienes permiso para guardar en esta página.':'No se ha podido guardar. Revisa la conexión e inténtalo de nuevo.';
 f.addEventListener('submit',async e=>{e.preventDefault();if(!col||busy)return;const v=read(),m=Math.round(+v.min);
  const zonas=v.mol==='si'?v.otra.split(',').map(s=>s.trim()).filter(Boolean).map(cap):[];
  const x=!v.fecha?['Elige el día.','dfecha']:v.fecha>today()?['Ese día todavía no ha llegado.','dfecha']:v.ganas==null?['Elige una cara.','q-ganas']:v.mol==null?['Elige sí o no.','q-mol']:v.mol==='si'&&!zonas.length?['Escribe dónde tuviste molestias.','q-mol']:!(m>0&&m<=600)?['Escribe los minutos, entre 1 y 600.','q-min']:v.inten==null?['Elige un número del 0 al 10.','q-inten']:v.animo==null?['Elige cómo acabaste.','q-animo']:!v.box.trim()?['Escribe el nombre del box.','q-box']:0;
