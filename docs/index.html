@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dayletic</title>
+<title>Habitlete</title>
 <meta name="description" content="Apunta tus entrenos en segundos y llévate el resumen de tu año para compartir.">
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="Dayletic"><meta property="og:description" content="Apunta tus entrenos en segundos y llévate el resumen de tu año para compartir.">
+<meta property="og:title" content="Habitlete"><meta property="og:description" content="Apunta tus entrenos en segundos y llévate el resumen de tu año para compartir.">
 <style>
 @font-face{font-family:Geist;src:url(fonts/geist-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Geist;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -44,7 +44,7 @@ section{padding-bottom:36px}
 #login:has(#concorreo:not([hidden])) #lcal{display:none}#login:has(#concorreo:not([hidden])) #concorreo{margin-top:28px}#login:has(#concorreo:not([hidden])) #lerr{margin:18px 0 0!important}#lerr,#interno{font-size:15px;margin-bottom:14px!important;color:#b3261e!important}
 .fuera #phone>:not(#login){visibility:hidden}.cuenta{margin-top:36px;color:var(--mut);font-size:15px}.cuenta h2{font-size:24px;color:var(--ink);margin-bottom:8px}#seguro{background:var(--soft);border-radius:18px;padding:16px;margin-top:12px;color:var(--ink)}
 </style>
-<div id="login"><h2>Dayletic</h2><p>Apunta cada entreno en segundos y llévate el resumen de tu año para compartir.</p><div id="lcal" aria-hidden="true"></div>
+<div id="login"><h2>Habitlete</h2><p>Apunta cada entreno en segundos y llévate el resumen de tu año para compartir.</p><div id="lcal" aria-hidden="true"></div>
 <p id="interno" hidden>Estás en el navegador de otra app y Google no deja entrar desde aquí. Abre esta página en Safari o Chrome.</p><p id="lerr" role="alert" hidden></p>
 <form id="concorreo" hidden novalidate><b id="correotit">Crea tu cuenta</b>
 <input type="email" id="correo" autocomplete="email" inputmode="email" placeholder="Correo" aria-label="Correo"><input type="password" id="clave" autocomplete="new-password" placeholder="Contraseña" aria-label="Contraseña">
@@ -55,7 +55,7 @@ section{padding-bottom:36px}
 <div id="conmetodos"><button class="btn main" id="entrar" disabled>Continuar con Google</button><button class="btn" id="porcorreo">Continuar con correo</button></div>
 <label><input type="checkbox" id="ok"><span>Acepto la <a href="privacidad.html">política de privacidad</a>, incluido guardar las molestias que apunte, y el <a href="aviso.html">aviso legal</a>.</span></label>
 </div>
-<header class="w"><h1>Dayletic</h1><select id="year" aria-label="Año"></select></header>
+<header class="w"><h1>Habitlete</h1><select id="year" aria-label="Año"></select></header>
 <main class="w"><p id="msg" role="status">Cargando tus entrenos…</p>
 
 <style>
@@ -307,7 +307,7 @@ function cards(S){
  const C=(s,y,z,col,o)=>T(s,W/2,y,z,col,{a:'center',max:W-2*X,...o});
  const P=(s,y,z,col)=>{font(z,500);let l='';const ls=[];for(const q of s.split(' ')){if(l&&c.measureText(l+' '+q).width>W-2*X){ls.push(l);l=q}else l=l?l+' '+q:q}ls.push(l);ls.forEach((t,i)=>C(t,y+i*z*1.15,z,col))};
  const R=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));c.fill()};
- const bg=()=>{c.fillStyle='#fff';c.fillRect(0,0,W,H);if(!demo)C('Dayletic, '+year,1690,32,MU,{w:400})};
+ const bg=()=>{c.fillStyle='#fff';c.fillRect(0,0,W,H);if(!demo)C('Habitlete, '+year,1690,32,MU,{w:400})};
  const now=!demo&&year===new Date().getFullYear()&&today()<year+'-12-31';
  const cara=(g,x,y,z)=>{c.save();c.translate(x,y);c.scale(z/40,z/40);c.fillStyle=GC[g];c.beginPath();c.arc(20,20,20,0,7);c.fill();c.strokeStyle=c.fillStyle=g?INK:'#fff';c.lineCap=c.lineJoin='round';c.lineWidth=g===3?2.8:4.4;c.stroke(new Path2D(OJ[g]));c.lineWidth=2.8;const b=new Path2D(BO[g]);c.stroke(b);if(g===3)c.fill(b);c.restore()};
  return{cv,list:[
@@ -345,7 +345,7 @@ async function wrap(){const L=cur(),S=stats(L);$('wempty').hidden=!!S.n;$('wfull
  const{cv,list}=cards(S),out=[];for(const[n,draw]of list){draw();const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(me!==run)return;out.push([n,b])}
  urls.forEach(u=>URL.revokeObjectURL(u));urls=out.map(o=>URL.createObjectURL(o[1]));const pos=$('rail').scrollLeft;
  $('rail').innerHTML=out.map(([n],i)=>`<figure><img src="${urls[i]}" alt="Tarjeta de ${n}">${dl?`<button class="btn" data-n="${i}">${matchMedia("(pointer:coarse)").matches?"Compartir":"Descargar"}</button>`:''}</figure>`).join('');$('rail').scrollLeft=pos;$('rail').style.opacity=1;
- $('rail').onclick=e=>{const b=e.target.closest('[data-n]');if(b)save(`dayletic-${year}-${+b.dataset.n+1}-${out[b.dataset.n][0]}.png`,out[b.dataset.n][1])}}
+ $('rail').onclick=e=>{const b=e.target.closest('[data-n]');if(b)save(`habitlete-${year}-${+b.dataset.n+1}-${out[b.dataset.n][0]}.png`,out[b.dataset.n][1])}}
 const go=d=>$('rail').scrollBy({left:d*($('rail').firstElementChild?.offsetWidth+16||300),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('rail').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
 $('demo').onclick=()=>{demo=true;wrap()};$('undemo').onclick=()=>{demo=!demo;$('rail').scrollLeft=0;wrap()};
