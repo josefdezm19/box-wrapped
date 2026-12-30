@@ -36,11 +36,12 @@ section{padding-bottom:36px}
 </style>
 <div id="phone">
 <style>
-#login{position:absolute;inset:0;z-index:20;background:#fff;overflow-y:auto;display:flex;flex-direction:column;padding:44px 26px 26px}
-#ltit{font-size:46px;font-weight:600;letter-spacing:-.05em}#lsub{color:var(--mut);font-size:18px;margin-top:12px;line-height:1.45}
-#lcal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:auto 0;padding-block:28px}#lcal i{aspect-ratio:1;border-radius:32%;background:var(--c,#ececf0)}
+#login{position:absolute;inset:0;z-index:20;background:#fff;overflow:hidden auto;display:flex;flex-direction:column;padding:0 24px 22px;container-type:inline-size}
+#lcal{order:-1;flex:1 1 0;min-height:150px;margin:0 -24px;padding-inline:10px;overflow:hidden;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:max-content;gap:7px;align-content:end}
+#lcal svg{display:block;width:100%;height:auto;aspect-ratio:1;animation:sale .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--n)*22ms)}@keyframes sale{from{transform:scale(.3);opacity:0}}
+#ltit{font-size:24.6cqw;font-weight:700;letter-spacing:-.065em;line-height:.95;margin:22px 0 0 -.05em;white-space:nowrap}#lsub{color:var(--mut);font-size:18px;margin:10px 0 24px;line-height:1.35;letter-spacing:-.01em}
 .lv{display:grid;gap:10px;min-height:0}.lv .btn{width:100%;min-height:54px;font-size:17px}.lv>p{color:var(--mut);font-size:14px;text-align:center;margin-top:6px;overflow-wrap:anywhere}#login a,.cuenta a{color:#0062c4}
-.acceso #lcal,.acceso #lsub{display:none}.acceso #ltit{font-size:32px;margin:6px 0 22px}#atras{align-self:flex-start;margin:-14px 0 0 -8px}
+.acceso #lcal,.acceso #lsub{display:none}#login.acceso{padding-top:36px}.acceso #ltit{font-size:34px;font-weight:650;letter-spacing:-.045em;line-height:1.08;margin:6px 0 22px}#atras{align-self:flex-start;margin:-8px 0 0 -8px}
 .o{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:6px 0}.o::before,.o::after{content:"";flex:1;height:1px;background:#e2e2e7}
 #concorreo{margin:0;gap:10px}#concorreo>input,#claveb{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;background:#fff}
 #acepto{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mut);margin:8px 0 6px;border-radius:8px}#acepto[hidden]{display:none}#ok{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
@@ -48,7 +49,7 @@ section{padding-bottom:36px}
 .fuera #phone>:not(#login){visibility:hidden}.cuenta{margin-top:36px;color:var(--mut);font-size:15px}.cuenta h2{font-size:24px;color:var(--ink);margin-bottom:8px}#seguro{background:var(--soft);border-radius:18px;padding:16px;margin-top:12px;color:var(--ink)}
 </style>
 <div id="login"><button type="button" class="txt" id="atras" hidden>‹ Volver</button>
-<h2 id="ltit">Habitlete</h2><p id="lsub">El hábito del atleta, día a día. Apunta cada entreno en segundos y llévate el resumen de tu año.</p><div id="lcal" aria-hidden="true"></div>
+<h2 id="ltit">Habitlete</h2><p id="lsub">El hábito se entrena. Apunta cada día y mira tu año crecer.</p><div id="lcal" aria-hidden="true"></div>
 <p id="interno" hidden>Estás en el navegador de otra app y Google no deja entrar desde aquí. Abre esta página en Safari o Chrome.</p>
 <div class="lv" id="v-inicio" hidden><button class="btn main" id="crear">Crear cuenta</button><button class="btn" id="iniciar">Iniciar sesión</button><p>Gratis. <a href="privacidad.html">Privacidad</a> y <a href="aviso.html">aviso legal</a>.</p></div>
 <div class="lv" id="v-dentro" hidden><button class="btn main" id="seguir">Entrar</button><button class="btn" id="otra-cuenta">Usar otra cuenta</button><p id="lquien"></p></div>
@@ -254,7 +255,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(!col||busy)return;co
  busy=false;$('save').disabled=!col});
 function toast(t,undo){clearTimeout(tt);$('toast').textContent=t;if(undo){const b=document.createElement('button');b.className='txt';b.textContent='Deshacer';b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').append(b)}$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,undo?8000:3000)}
 
-$('lcal').innerHTML=Array.from({length:98},(_,i)=>{const g=[3,2,9,1,2,0,9,2,3,9,3][(i*7+(i>>3))%11];return`<i${g<4?` style="--c:${GC[g]}"`:''}></i>`}).join('');
+/* portada: cada fila es una semana; arriba casi vacío, abajo el hábito ya hecho */
+{const F=14,az=n=>(Math.sin(n*127.1+3.7)*43758.5453)%1,u=n=>Math.abs(az(n));
+$('lcal').innerHTML=Array.from({length:F*7},(_,i)=>{const f=Math.floor(i/7),q=F-1-f,lleno=[1,.93,.8,.62,.42,.26,.15][q]??.08,hay=u(i+1)<lleno,x=u(i+200),g=q<2?(x<.68?3:x<.95?2:1):q<4?(x<.4?3:x<.75?2:x<.92?1:0):(x<.3?3:x<.6?2:x<.85?1:0),cara=hay&&u(i+500)<.6;
+ return`<svg viewBox="0 0 40 40" style="--n:${Math.max(0,f-F+8)*3+i%7}"><rect width="40" height="40" rx="12.5" fill="${hay?GC[g]:'#f0f0f3'}"/>${cara?`<g transform="translate(5 5) scale(.75)" fill="none" stroke="${g?'#1d1d1f':'#fff'}" stroke-linecap="round" stroke-linejoin="round"><path d="${OJ[g]}" stroke-width="${g===3?2.8:4.4}"/><path d="${BO[g]}" stroke-width="2.8"${g===3?' fill="#1d1d1f"':''}/></g>`:''}</svg>`}).join('')}
 /* ---------- vistas ---------- */
 const item=(e,solo)=>`<li class="it">${face(e.ganas,42)}<div><h3>${solo?esc(e.box):cap(parse(e.fecha).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))}</h3>
 <p>${solo?'':esc(e.box)+', '}${num(e.min)} min, intensidad ${num(e.intensidad)}</p><p>Ganas: ${GAN[e.ganas].toLowerCase()}. Después: ${ANI[e.animo].toLowerCase()}.${e.molestias.length?' Molestias: '+esc(e.molestias.join(', ').toLowerCase())+'.':''}</p></div>
