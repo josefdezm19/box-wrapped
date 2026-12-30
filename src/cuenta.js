@@ -16,7 +16,10 @@ const descargas={save:async({filename,data})=>{
 /* la app pide aquí sus datos; no recibe nada hasta que hay sesión */
 window.claude={use:async n=>n==='downloads'?descargas:(await sesion)[n]||null};
 
-if(!cfg.apiKey){aviso('La web todavía no está conectada. Vuelve en un rato.');$('login').hidden=false}
+/* pantalla de inicio: siempre se ve al abrir el enlace */
+const vista=v=>{for(const x of['inicio','dentro','acceso'])$('v-'+x).hidden=x!==v;$('login').classList.toggle('acceso',v==='acceso');$('atras').hidden=v!=='acceso';if(v!=='acceso')$('ltit').textContent='Habitlete';aviso('');$('login').scrollTop=0};
+const abrir=()=>{$('login').hidden=true;document.body.classList.remove('fuera')};
+if(!cfg.apiKey){$('lsub').textContent='La web todavía no está conectada. Vuelve en un rato.'}
 else{
   const app=initializeApp(cfg),auth=getAuth(app);auth.languageCode='es';
   let fs;try{fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch{fs=initializeFirestore(app,{})}
@@ -39,13 +42,19 @@ else{
       ok({docs,metadata:{fromCache:s.metadata.fromCache&&navigator.onLine,hasPendingWrites:s.metadata.hasPendingWrites}})},ko)}}}};
 
   const conClave=u=>u.providerData.some(p=>p.providerId==='password')&&!u.providerData.some(p=>p.providerId==='google.com');
-  onAuthStateChanged(auth,u=>{$('login').hidden=!!u;document.body.classList.toggle('fuera',!u);
-    if(u){$('quien').textContent=u.email||u.displayName||'';$('claveborrar').hidden=!conClave(u);$('verificar').hidden=u.emailVerified;listo({db:datos(u),user:{id:async()=>u.uid}})}});
+  let entrando=false;
+  onAuthStateChanged(auth,u=>{
+    if(!u){if($('v-acceso').hidden)vista('inicio');return}
+    $('quien').textContent=$('lquien').textContent=u.email||u.displayName||'';$('claveborrar').hidden=!conClave(u);$('verificar').hidden=u.emailVerified;
+    listo({db:datos(u),user:{id:async()=>u.uid}});
+    if(entrando)abrir();else{const n=(u.displayName||'').trim().split(/\s+/)[0];$('lsub').textContent=n?`Hola, ${n}. ¿Qué tal el entreno de hoy?`:'Hola de nuevo. ¿Qué tal el entreno de hoy?';vista('dentro')}});
+  $('seguir').onclick=abrir;
 
   /* ---- entrar ---- */
   let modo='nueva';
-  const pinta=()=>{const n=modo==='nueva';$('correotit').textContent=n?'Crea tu cuenta':'Entra con tu correo';$('enviar').textContent=n?'Crear cuenta':'Entrar';$('cambia').textContent=n?'Ya tengo cuenta':'Crear una cuenta';$('olvido').hidden=n;$('clave').autocomplete=n?'new-password':'current-password';$('clavenota').hidden=!n};
-  const acepta=()=>$('ok').checked||(aviso('Marca la casilla para continuar.'),$('ok').focus(),false);
+  try{if(localStorage.getItem('acepta')){$('ok').checked=true;$('acepto').hidden=true}}catch{}
+  const pinta=()=>{const n=modo==='nueva';$('ltit').textContent=n?'Crea tu cuenta':'Inicia sesión';$('enviar').textContent=n?'Crear cuenta':'Iniciar sesión';$('entrar').textContent=n?'Registrarme con Google':'Entrar con Google';$('cambia').textContent=n?'Ya tengo cuenta':'Crear una cuenta';$('olvido').hidden=n;$('clave').autocomplete=n?'new-password':'current-password';$('clave').placeholder=n?'Contraseña (8 caracteres o más)':'Contraseña'};
+  const acepta=()=>{if(!$('ok').checked){aviso('Marca la casilla para continuar.');$('ok').focus();return false}try{localStorage.setItem('acepta','1')}catch{}return true};
   const fallo=e=>{const c=e?.code||'';return/popup-closed|cancelled-popup/.test(c)?'':({
     'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes e inténtalo otra vez.',
     'auth/network-request-failed':'No hay conexión. Inténtalo cuando la recuperes.',
@@ -56,19 +65,19 @@ else{
     'auth/too-many-requests':'Demasiados intentos. Espera unos minutos.',
     'auth/user-disabled':'Esta cuenta está desactivada.'})[c]||(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'El correo o la contraseña no coinciden. Si te registraste con Google, entra con ese botón.':'No se ha podido entrar. Inténtalo de nuevo.')};
   const ocupado=b=>['entrar','enviar','olvido'].forEach(i=>$(i).disabled=b);
-  $('entrar').disabled=false;$('ok').onchange=()=>aviso('');
-  $('entrar').onclick=async()=>{if(!acepta())return;aviso('');ocupado(true);try{await signInWithPopup(auth,google())}catch(e){aviso(fallo(e))}ocupado(false)};
-  const vista=c=>{$('conmetodos').hidden=c;$('concorreo').hidden=!c;aviso('');if(c)$('correo').focus()};
-  $('porcorreo').onclick=()=>vista(true);$('atras').onclick=()=>vista(false);
+  $('ok').onchange=()=>aviso('');
+  $('entrar').onclick=async()=>{if(!acepta())return;aviso('');ocupado(true);entrando=true;try{await signInWithPopup(auth,google())}catch(e){entrando=false;aviso(fallo(e))}ocupado(false)};
+  const acceso=m=>{modo=m;vista('acceso');pinta()};
+  $('crear').onclick=()=>acceso('nueva');$('iniciar').onclick=()=>acceso('entrar');$('atras').onclick=()=>vista('inicio');
   $('cambia').onclick=()=>{modo=modo==='nueva'?'entrar':'nueva';aviso('');pinta()};
   $('concorreo').onsubmit=async e=>{e.preventDefault();const m=$('correo').value.trim(),k=$('clave').value;
     if(!m)return aviso('Escribe tu correo.');
     if(modo==='nueva'&&k.length<8)return aviso('Usa una contraseña de 8 caracteres o más.');
     if(!k)return aviso('Escribe tu contraseña.');
     if(!acepta())return;
-    aviso('');ocupado(true);
+    aviso('');ocupado(true);entrando=true;
     try{if(modo==='nueva'){const r=await createUserWithEmailAndPassword(auth,m,k);sendEmailVerification(r.user).catch(()=>{})}else await signInWithEmailAndPassword(auth,m,k);$('clave').value=''}
-    catch(x){aviso(fallo(x))}
+    catch(x){entrando=false;aviso(fallo(x))}
     ocupado(false)};
   const enviado='Si ese correo tiene cuenta, te llegará un enlace para cambiar la contraseña. Mira también en spam.';
   $('olvido').onclick=async()=>{const m=$('correo').value.trim();if(!m)return aviso('Escribe tu correo y vuelve a pulsar.');ocupado(true);
@@ -80,7 +89,7 @@ else{
   /* ---- cuenta ---- */
   $('reenviar').onclick=async()=>{const b=$('reenviar');b.disabled=true;try{await sendEmailVerification(auth.currentUser);b.textContent='Correo enviado'}catch{b.disabled=false;b.textContent='No se ha enviado. Reintentar'}};
   const cerrar=async()=>{await signOut(auth);try{await terminate(fs);await clearIndexedDbPersistence(fs)}catch{}location.replace(location.pathname)};
-  $('salir').onclick=cerrar;
+  $('salir').onclick=$('otra-cuenta').onclick=cerrar;
   $('borrar').onclick=()=>{$('seguro').hidden=false;$('borrarno').focus()};
   $('borrarno').onclick=()=>{$('seguro').hidden=true;$('claveb').value='';$('borrarmsg').textContent=''};
   $('borrarsi').onclick=async()=>{const u=auth.currentUser,b=$('borrarsi');if(!u)return;b.disabled=true;$('borrarmsg').textContent='Comprobando que eres tú…';

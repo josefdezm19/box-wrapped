@@ -36,24 +36,27 @@ section{padding-bottom:36px}
 </style>
 <div id="phone">
 <style>
-#login{position:absolute;inset:0;z-index:20;background:#fff;overflow-y:auto;display:flex;flex-direction:column;padding:36px 26px 26px}
-#login h2{font-size:38px;font-weight:550;letter-spacing:-.045em}#login>p{color:var(--mut);font-size:17px;margin-top:14px}
-#lcal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:auto 0;padding-block:30px}#lcal i{aspect-ratio:1;border-radius:32%;background:var(--c,#ececf0)}
-#login label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mut);margin:18px 0 0;border-radius:8px}#login input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
-#login a,.cuenta a{color:#0062c4}#conmetodos,#concorreo{gap:10px}#conmetodos{display:grid}#concorreo{margin:0}#conmetodos .btn{width:100%;min-height:54px;font-size:17px}#concorreo b{font-size:20px;font-weight:600;letter-spacing:-.02em}#concorreo input,#claveb{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;background:#fff}#concorreo p{font-size:14px;color:var(--mut);margin:-4px 0 0}#concorreo .main{width:100%}#concorreo .txt{padding:0;justify-self:start}#login #lerr.ok{color:#1b6e3a!important}
-#login:has(#concorreo:not([hidden])) #lcal{display:none}#login:has(#concorreo:not([hidden])) #concorreo{margin-top:28px}#login:has(#concorreo:not([hidden])) #lerr{margin:18px 0 0!important}#lerr,#interno{font-size:15px;margin-bottom:14px!important;color:#b3261e!important}
+#login{position:absolute;inset:0;z-index:20;background:#fff;overflow-y:auto;display:flex;flex-direction:column;padding:44px 26px 26px}
+#ltit{font-size:46px;font-weight:600;letter-spacing:-.05em}#lsub{color:var(--mut);font-size:18px;margin-top:12px;line-height:1.45}
+#lcal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:auto 0;padding-block:28px}#lcal i{aspect-ratio:1;border-radius:32%;background:var(--c,#ececf0)}
+.lv{display:grid;gap:10px;min-height:0}.lv .btn{width:100%;min-height:54px;font-size:17px}.lv>p{color:var(--mut);font-size:14px;text-align:center;margin-top:6px;overflow-wrap:anywhere}#login a,.cuenta a{color:#0062c4}
+.acceso #lcal,.acceso #lsub{display:none}.acceso #ltit{font-size:32px;margin:6px 0 22px}#atras{align-self:flex-start;margin:-14px 0 0 -8px}
+.o{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:6px 0}.o::before,.o::after{content:"";flex:1;height:1px;background:#e2e2e7}
+#concorreo{margin:0;gap:10px}#concorreo>input,#claveb{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;background:#fff}
+#acepto{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mut);margin:8px 0 6px;border-radius:8px}#acepto[hidden]{display:none}#ok{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+#lerr,#interno{font-size:15px;color:#b3261e}#interno{margin-bottom:14px}#lerr.ok{color:#1b6e3a}
 .fuera #phone>:not(#login){visibility:hidden}.cuenta{margin-top:36px;color:var(--mut);font-size:15px}.cuenta h2{font-size:24px;color:var(--ink);margin-bottom:8px}#seguro{background:var(--soft);border-radius:18px;padding:16px;margin-top:12px;color:var(--ink)}
 </style>
-<div id="login"><h2>Habitlete</h2><p>Apunta cada entreno en segundos y llévate el resumen de tu año para compartir.</p><div id="lcal" aria-hidden="true"></div>
-<p id="interno" hidden>Estás en el navegador de otra app y Google no deja entrar desde aquí. Abre esta página en Safari o Chrome.</p><p id="lerr" role="alert" hidden></p>
-<form id="concorreo" hidden novalidate><b id="correotit">Crea tu cuenta</b>
-<input type="email" id="correo" autocomplete="email" inputmode="email" placeholder="Correo" aria-label="Correo"><input type="password" id="clave" autocomplete="new-password" placeholder="Contraseña" aria-label="Contraseña">
-<p id="clavenota">8 caracteres o más.</p>
-<button class="btn main" id="enviar">Crear cuenta</button>
-<div class="row" style="justify-content:space-between"><button type="button" class="txt" id="cambia">Ya tengo cuenta</button><button type="button" class="txt" id="olvido" hidden>Olvidé la contraseña</button></div>
-<button type="button" class="txt" id="atras">‹ Otras formas de entrar</button></form>
-<div id="conmetodos"><button class="btn main" id="entrar" disabled>Continuar con Google</button><button class="btn" id="porcorreo">Continuar con correo</button></div>
-<label><input type="checkbox" id="ok"><span>Acepto la <a href="privacidad.html">política de privacidad</a>, incluido guardar las molestias que apunte, y el <a href="aviso.html">aviso legal</a>.</span></label>
+<div id="login"><button type="button" class="txt" id="atras" hidden>‹ Volver</button>
+<h2 id="ltit">Habitlete</h2><p id="lsub">El hábito del atleta, día a día. Apunta cada entreno en segundos y llévate el resumen de tu año.</p><div id="lcal" aria-hidden="true"></div>
+<p id="interno" hidden>Estás en el navegador de otra app y Google no deja entrar desde aquí. Abre esta página en Safari o Chrome.</p>
+<div class="lv" id="v-inicio" hidden><button class="btn main" id="crear">Crear cuenta</button><button class="btn" id="iniciar">Iniciar sesión</button><p>Gratis. <a href="privacidad.html">Privacidad</a> y <a href="aviso.html">aviso legal</a>.</p></div>
+<div class="lv" id="v-dentro" hidden><button class="btn main" id="seguir">Entrar</button><button class="btn" id="otra-cuenta">Usar otra cuenta</button><p id="lquien"></p></div>
+<div class="lv" id="v-acceso" hidden><button class="btn" id="entrar">Continuar con Google</button><span class="o">o con tu correo</span>
+<form id="concorreo" novalidate><input type="email" id="correo" autocomplete="email" inputmode="email" placeholder="Correo" aria-label="Correo"><input type="password" id="clave" autocomplete="new-password" placeholder="Contraseña" aria-label="Contraseña">
+<label id="acepto"><input type="checkbox" id="ok"><span>Acepto la <a href="privacidad.html">política de privacidad</a>, incluido guardar las molestias que apunte, y el <a href="aviso.html">aviso legal</a>.</span></label>
+<p id="lerr" role="alert" hidden></p><button class="btn main" id="enviar">Crear cuenta</button></form>
+<div class="row" style="justify-content:space-between"><button type="button" class="txt" id="cambia">Ya tengo cuenta</button><button type="button" class="txt" id="olvido" hidden>Olvidé la contraseña</button></div></div>
 </div>
 <header class="w"><h1>Habitlete</h1><select id="year" aria-label="Año"></select></header>
 <main class="w"><p id="msg" role="status">Cargando tus entrenos…</p>
@@ -177,7 +180,7 @@ ul{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:44p
 <nav><a href="#apuntar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Apuntar</a><a href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Mi año</a><a href="#wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M3 7v10M21 7v10"/></svg>Wrapped</a></nav>
 <div id="toast" role="status" hidden></div></div>
 
-<script src="config.js?v=1"></script><script src="cuenta.js?v=aed99880"></script>
+<script src="config.js?v=1"></script><script src="cuenta.js?v=c12239be"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
