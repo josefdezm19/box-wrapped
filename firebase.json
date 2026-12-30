@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "site": "habitlete",
+    "public": "docs",
+    "ignore": ["**/.*"],
+    "headers": [
+      { "source": "**/*.@(html|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/config.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  },
+  "firestore": { "rules": "firestore.rules" }
+}
